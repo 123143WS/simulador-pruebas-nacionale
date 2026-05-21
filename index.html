@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas Nacionales RD — Simulador Oficial</title>
+    <meta name="description" content="Simulador Oficial de Pruebas Nacionales RD para 4to Bachillerato / Sexto Secundaria. Practica con preguntas reales.">
+    <!-- Google Fonts: Inter para un diseño moderno y legible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Iconos Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#002D62">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>Pruebas Nacionales RD</h1>
+                    <p class="subtitle">Simulador Oficial &bull; 4to Bachillerato (Sexto Secundaria)</p>
+                </div>
+                <div class="flag-accents">
+                    <div class="flag-blue"></div>
+                    <div class="flag-red"></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- PESTAÑAS DE MATERIAS -->
+            <nav class="subject-tabs" id="subjectTabs">
+                <button class="tab-btn active" data-subject="Todas">Todas</button>
+                <button class="tab-btn" data-subject="Matemática">Matemática</button>
+                <button class="tab-btn" data-subject="Lengua Española">Lengua Española</button>
+                <button class="tab-btn" data-subject="Ciencias Sociales">Ciencias Sociales</button>
+                <button class="tab-btn" data-subject="Ciencias Naturales">Ciencias Naturales</button>
+            </nav>
+
+            <!-- PANEL DE ESTADÍSTICAS -->
+            <section class="stats-panel">
+                <div class="stat-card">
+                    <i class="ph ph-list-numbers stat-icon"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Disponibles</span>
+                        <span class="stat-value" id="statTotal">0</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-correct">
+                    <i class="ph ph-check-circle stat-icon"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Correctas</span>
+                        <span class="stat-value" id="statCorrect">0</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-incorrect">
+                    <i class="ph ph-x-circle stat-icon"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Incorrectas</span>
+                        <span class="stat-value" id="statIncorrect">0</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-score">
+                    <i class="ph ph-chart-polar stat-icon"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Nota Actual</span>
+                        <span class="stat-value" id="statScore">0%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BARRA DE PROGRESO -->
+            <div class="progress-container">
+                <div class="progress-text" id="progressText">Pregunta 1 de 34</div>
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- ÁREA DE PREGUNTA -->
+            <section class="question-section" id="questionSection">
+                <div class="question-card">
+                    <div class="badges-row" id="badgesRow">
+                        <!-- Badges se inyectan aquí -->
+                    </div>
+                    
+                    <h2 class="question-text" id="questionText">Cargando pregunta...</h2>
+                    
+                    <div class="options-grid" id="optionsGrid">
+                        <!-- Opciones se inyectan aquí -->
+                    </div>
+                    
+                    <div class="explanation-box hidden" id="explanationBox">
+                        <div class="explanation-header">
+                            <i class="ph ph-info"></i>
+                            <h3>Explicación</h3>
+                        </div>
+                        <p id="explanationText"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NAVEGACIÓN Y ACCIONES -->
+            <div class="controls-container">
+                <div class="navigation-buttons">
+                    <button class="nav-btn" id="btnPrev">
+                        <i class="ph ph-arrow-left"></i> Anterior
+                    </button>
+                    <div class="counter" id="questionCounter">1 / 34</div>
+                    <button class="nav-btn btn-primary" id="btnNext">
+                        Siguiente <i class="ph ph-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn" id="btnShuffle">
+                        <i class="ph ph-shuffle"></i> Mezclar
+                    </button>
+                    <button class="action-btn btn-danger" id="btnRestart">
+                        <i class="ph ph-arrow-counter-clockwise"></i> Reiniciar
+                    </button>
+                    <button class="action-btn" id="btnViewExplanation" style="display: none;">
+                        <i class="ph ph-lightbulb"></i> Ver explicación ↗
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL DE EXPLICACIÓN EXTENDIDA (Opcional si se requiere ver más detalle) -->
+    <div class="modal-overlay hidden" id="explanationModal">
+        <div class="modal-content">
+            <button class="modal-close" id="btnCloseModal"><i class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <i class="ph ph-lightbulb icon-large"></i>
+                <h2>Análisis del Tema</h2>
+            </div>
+            <div class="modal-body" id="modalBodyText">
+                <!-- Contenido extendido -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
